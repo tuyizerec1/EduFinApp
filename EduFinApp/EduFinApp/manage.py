@@ -1,22 +1,15 @@
-#!/usr/bin/env python
-"""Django's command-line utility for administrative tasks."""
-import os
-import sys
+from yourapp.models import Testing
 
 
-def main():
-    """Run administrative tasks."""
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'EduFinApp.settings')
-    try:
-        from django.core.management import execute_from_command_line
-    except ImportError as exc:
-        raise ImportError(
-            "Couldn't import Django. Are you sure it's installed and "
-            "available on your PYTHONPATH environment variable? Did you "
-            "forget to activate a virtual environment?"
-        ) from exc
-    execute_from_command_line(sys.argv)
+Testing.objects.create(
+    id=1,
+    name="Financial Literacy",
+    description="A course on budgeting basics"
+)
 
 
-if __name__ == '__main__':
-    main()
+Testing.objects.create(
+    id=2,
+    name="Investment 101",
+    description="Introduction to stocks and bonds"
+)
